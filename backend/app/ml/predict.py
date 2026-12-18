@@ -1,3 +1,4 @@
+
 """
 Customer Churn Prediction
 Model Prediction Module
@@ -10,12 +11,12 @@ Responsibilities:
 5. Return prediction results.
 """
 
-from pathlib import Path
 from typing import Any, Mapping
 
 import joblib
 import pandas as pd
 
+from app.core.config import settings
 from app.ml.preprocessing import clean_features
 
 
@@ -23,13 +24,7 @@ from app.ml.preprocessing import clean_features
 # 1. PROJECT CONFIGURATION
 # ============================================================
 
-# Find the backend directory.
-BACKEND_DIR = Path(__file__).resolve().parents[2]
-
-# Saved model location.
-ARTIFACT_PATH = (
-    BACKEND_DIR / "artifacts" / "churn_model.joblib"
-)
+ARTIFACT_PATH = settings.model_artifact_path
 
 
 # ============================================================
@@ -44,7 +39,7 @@ def load_model_artifact(
     from the saved joblib artifact.
     """
 
-    artifact_path = Path(artifact_path)
+    artifact_path = artifact_path
 
     if not artifact_path.exists():
         raise FileNotFoundError(
@@ -63,16 +58,13 @@ def load_model_artifact(
     ]
 
     for key in required_keys:
-
         if key not in artifact:
             raise ValueError(
                 f"Invalid model artifact: missing '{key}'"
             )
 
     print("Model loaded successfully!")
-
     print("Model type:", artifact["model_type"])
-
     print("Model version:", artifact["model_version"])
 
     return artifact
@@ -88,18 +80,6 @@ def predict_customer(
 ) -> dict:
     """
     Predict churn probability for one customer.
-
-    Parameters:
-        customer_data:
-            Customer information received from the API.
-
-        model_artifact:
-            Previously loaded model artifact.
-            When omitted, the artifact is loaded from disk.
-
-    Returns:
-        Dictionary containing churn probability,
-        churn prediction and model version.
     """
 
     # --------------------------------------------------------
@@ -107,11 +87,9 @@ def predict_customer(
     # --------------------------------------------------------
 
     if model_artifact is None:
-
         model_artifact = load_model_artifact()
 
     if not isinstance(customer_data, Mapping):
-
         raise TypeError(
             "Customer data must be a dictionary or mapping."
         )
@@ -128,9 +106,7 @@ def predict_customer(
     # 3.3 Clean customer information
     # --------------------------------------------------------
 
-    cleaned_customer = clean_features(
-        customer_df
-    )
+    cleaned_customer = clean_features(customer_df)
 
     # --------------------------------------------------------
     # 3.4 Generate churn probability
@@ -160,7 +136,7 @@ def predict_customer(
     # 3.5 Convert probability into Yes/No prediction
     # --------------------------------------------------------
 
-    prediction_threshold = 0.50
+    prediction_threshold = settings.prediction_threshold
 
     churn_prediction = (
         "Yes"
@@ -173,11 +149,8 @@ def predict_customer(
     # --------------------------------------------------------
 
     result = {
-
         "churn_probability": churn_probability,
-
         "churn_prediction": churn_prediction,
-
         "model_version": model_artifact["model_version"]
     }
 

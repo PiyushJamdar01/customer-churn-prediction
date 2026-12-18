@@ -12,7 +12,7 @@ Responsibilities:
 4. Register all API routers.
 5. Provide the root API endpoint.
 """
-from fastapi.middleware.cors import CORSMiddleware
+
 import logging
 from contextlib import asynccontextmanager
 
@@ -22,7 +22,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.database.connection import init_db
 
-# Import all API routers
+# Import all API routers.
 from app.api.routes.health import router as health_router
 from app.api.routes.train import router as train_router
 from app.api.routes.predict import router as predict_router
@@ -89,6 +89,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"]
 )
+
 
 # ============================================================
 # 5. REGISTER API ROUTERS

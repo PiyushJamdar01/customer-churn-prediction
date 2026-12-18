@@ -5,7 +5,7 @@ Model Training Module
 
 Responsibilities:
 1. Load the training dataset or receive a DataFrame.
-2. Clean customer data.
+2. Validate and clean customer data.
 3. Split training and validation data.
 4. Train Logistic Regression and Random Forest.
 5. Evaluate both models.
@@ -32,6 +32,8 @@ from sklearn.metrics import (
     roc_auc_score
 )
 
+from app.core.config import settings
+
 from app.ml.preprocessing import (
     MODEL_FEATURES,
     clean_features,
@@ -47,16 +49,26 @@ from app.ml.preprocessing import (
 RANDOM_STATE = 42
 TEST_SIZE = 0.20
 
-# Find the backend directory automatically.
-BACKEND_DIR = Path(__file__).resolve().parents[2]
+REQUIRED_TRAINING_COLUMNS = {
+    "customer_id",
+    "gender",
+    "senior_citizen",
+    "tenure_months",
+    "contract",
+    "internet_service",
+    "monthly_charges",
+    "total_charges",
+    "num_support_calls",
+    "late_payments",
+    "payment_method",
+    "retention_call_outcome",
+    "churned",
+}
 
-# Dataset location.
-DATA_PATH = BACKEND_DIR / "data" / "churn_train.csv"
-
-# Model artifact location.
-ARTIFACT_PATH = (
-    BACKEND_DIR / "artifacts" / "churn_model.joblib"
-)
+# Read paths from application configuration.
+# This avoids hardcoding project directories.
+DATA_PATH = Path(settings.training_data_path).expanduser()
+ARTIFACT_PATH = Path(settings.model_artifact_path).expanduser()
 
 
 # ============================================================
@@ -65,14 +77,23 @@ ARTIFACT_PATH = (
 
 def precision_at_k(y_true, y_prob, fraction=0.20):
     """
-    Calculate Precision@20%.
+    Calculate Precision@K.
 
-    Select customers with the highest churn probabilities
+    Select the customers with the highest churn probabilities
     and calculate how many actually churned.
     """
 
     y_true = np.asarray(y_true)
     y_prob = np.asarray(y_prob)
+
+    if len(y_true) == 0:
+        raise ValueError("Cannot calculate Precision@K on empty data.")
+
+    if len(y_true) != len(y_prob):
+        raise ValueError("y_true and y_prob must have equal lengths.")
+
+    if not 0 < fraction <= 1:
+        raise ValueError("fraction must be greater than 0 and at most 1.")
 
     # Number of customers to select.
     k = max(
@@ -80,7 +101,7 @@ def precision_at_k(y_true, y_prob, fraction=0.20):
         int(np.ceil(len(y_true) * fraction))
     )
 
-    # Get indices of customers with highest risk.
+    # Get indices of customers with the highest churn probability.
     top_indices = np.argsort(
         -y_prob,
         kind="stable"
@@ -94,7 +115,7 @@ def precision_at_k(y_true, y_prob, fraction=0.20):
 
 def recall_at_k(y_true, y_prob, fraction=0.20):
     """
-    Calculate Recall@20%.
+    Calculate Recall@K.
 
     Calculate how many actual churners are captured
     within the selected top-risk customers.
@@ -103,13 +124,22 @@ def recall_at_k(y_true, y_prob, fraction=0.20):
     y_true = np.asarray(y_true)
     y_prob = np.asarray(y_prob)
 
+    if len(y_true) == 0:
+        raise ValueError("Cannot calculate Recall@K on empty data.")
+
+    if len(y_true) != len(y_prob):
+        raise ValueError("y_true and y_prob must have equal lengths.")
+
+    if not 0 < fraction <= 1:
+        raise ValueError("fraction must be greater than 0 and at most 1.")
+
     # Number of customers to select.
     k = max(
         1,
         int(np.ceil(len(y_true) * fraction))
     )
 
-    # Select highest-risk customers.
+    # Select customers with the highest churn probability.
     top_indices = np.argsort(
         -y_prob,
         kind="stable"
@@ -134,7 +164,19 @@ def evaluate_model(model, X_valid, y_valid):
     predictions = model.predict(X_valid)
 
     # Predict churn probabilities.
-    probabilities = model.predict_proba(X_valid)[:, 1]
+    probabilities_all = model.predict_proba(X_valid)
+
+    # Find the probability column corresponding to churn class 1.
+    classes = list(model.classes_)
+
+    if 1 not in classes:
+        raise ValueError(
+            "The trained model does not contain churn class 1."
+        )
+
+    churn_class_index = classes.index(1)
+
+    probabilities = probabilities_all[:, churn_class_index]
 
     # Calculate evaluation metrics.
     metrics = {
@@ -161,7 +203,110 @@ def evaluate_model(model, X_valid, y_valid):
 
 
 # ============================================================
-# 3. MAIN TRAINING FUNCTION
+# 3. DATA VALIDATION
+# ============================================================
+
+def validate_training_data(df):
+    """
+    Validate the training DataFrame.
+
+    Checks:
+    1. DataFrame is not empty.
+    2. Required columns are available.
+    3. Exact duplicate rows are removed.
+    4. Customer IDs are not empty.
+    5. Conflicting duplicate customer IDs are rejected.
+    6. Both churn classes are present.
+    """
+
+    if not isinstance(df, pd.DataFrame):
+        raise TypeError(
+            "Training data must be a pandas DataFrame."
+        )
+
+    if df.empty:
+        raise ValueError(
+            "Training dataset is empty."
+        )
+
+    # Validate required columns.
+    missing_columns = REQUIRED_TRAINING_COLUMNS - set(df.columns)
+
+    if missing_columns:
+        raise ValueError(
+            f"Missing required columns: {sorted(missing_columns)}"
+        )
+
+    print("\n========== DATASET INFORMATION ==========")
+
+    print("Original records:", len(df))
+
+    # Remove completely duplicated records.
+    original_rows = len(df)
+
+    df = df.drop_duplicates().copy()
+
+    duplicate_rows_removed = original_rows - len(df)
+
+    print("Duplicate rows removed:", duplicate_rows_removed)
+    print("Records after duplicate removal:", len(df))
+
+    # Validate customer IDs.
+    customer_ids = (
+        df["customer_id"]
+        .astype("string")
+        .str.strip()
+    )
+
+    if customer_ids.isna().any() or customer_ids.eq("").any():
+        raise ValueError(
+            "Customer IDs cannot be empty."
+        )
+
+    # Reject conflicting records for the same customer.
+    duplicate_ids = customer_ids.duplicated(keep=False)
+
+    if duplicate_ids.any():
+
+        invalid_ids = (
+            customer_ids[duplicate_ids]
+            .unique()
+            .tolist()
+        )
+
+        raise ValueError(
+            "Conflicting duplicate customer IDs found: "
+            f"{invalid_ids}"
+        )
+
+    # Clean target labels using shared preprocessing.
+    y = clean_target(df["churned"])
+
+    # Ensure both churn classes exist.
+    if set(pd.Series(y).dropna().unique()) != {0, 1}:
+        raise ValueError(
+            "Training data must contain both churn classes: 0 and 1."
+        )
+
+    if pd.Series(y).isna().any():
+        raise ValueError(
+            "Target column contains missing values after cleaning."
+        )
+
+    # Stratified splitting requires at least two records per class.
+    class_counts = pd.Series(y).value_counts()
+
+    if class_counts.min() < 2:
+        raise ValueError(
+            "At least two records from each churn class are required "
+            "for stratified train-validation splitting."
+        )
+
+    return df, y
+
+
+# ============================================================
+# 4. MAIN TRAINING FUNCTION
 # ============================================================
 
 def train_and_save_model(
@@ -170,7 +315,7 @@ def train_and_save_model(
     dataframe=None
 ):
     """
-    Train two models, select the best model
+    Train two models, select the best model,
     and save the final trained pipeline.
 
     Accepts either:
@@ -181,11 +326,11 @@ def train_and_save_model(
     training endpoint.
     """
 
-    csv_path = Path(csv_path)
-    artifact_path = Path(artifact_path)
+    csv_path = Path(csv_path).expanduser()
+    artifact_path = Path(artifact_path).expanduser()
 
     # --------------------------------------------------------
-    # 3.1 Load dataset
+    # 4.1 Load dataset
     # --------------------------------------------------------
 
     if dataframe is None:
@@ -194,6 +339,8 @@ def train_and_save_model(
             raise FileNotFoundError(
                 f"Training dataset not found: {csv_path}"
             )
+
+        print("\nLoading training dataset:", csv_path)
 
         df = pd.read_csv(csv_path)
 
@@ -206,49 +353,42 @@ def train_and_save_model(
 
         df = dataframe.copy()
 
-    if df.empty:
-        raise ValueError("Training dataset is empty.")
-
-    if "churned" not in df.columns:
-        raise ValueError(
-            "Training dataset must contain 'churned' column."
-        )
-
-    print("\n========== DATASET INFORMATION ==========")
-
-    print("Original records:", len(df))
+        print("\nTraining using the supplied DataFrame.")
 
     # --------------------------------------------------------
-    # 3.2 Remove duplicate records
+    # 4.2 Validate and clean dataset
     # --------------------------------------------------------
 
-    duplicate_count = df.duplicated().sum()
+    df, y = validate_training_data(df)
 
-    df = df.drop_duplicates().copy()
-
-    print("Duplicate records removed:", duplicate_count)
-    print("Records after cleaning:", len(df))
-
-    # --------------------------------------------------------
-    # 3.3 Clean features and target
-    # --------------------------------------------------------
-
+    # Prepare features using shared backend preprocessing.
     X = clean_features(df)
 
-    y = clean_target(df["churned"])
-
-    # Check whether both target classes are available.
-    if y.nunique() != 2:
+    if X.empty:
         raise ValueError(
-            "Training data must contain both churn classes."
+            "No usable feature records remain after preprocessing."
         )
 
-    print("\nSelected features:", len(MODEL_FEATURES))
-    print("Churned customers:", int(y.sum()))
+    if X.shape[1] == 0:
+        raise ValueError(
+            "No model features are available after preprocessing."
+        )
+
+    if len(X) != len(y):
+        raise ValueError(
+            "Feature and target row counts do not match."
+        )
+
+    print("\n========== CLEANED DATA INFORMATION ==========")
+
+    print("Total records:", len(X))
+    print("Selected features:", len(MODEL_FEATURES))
+    print("Feature shape:", X.shape)
+    print("Churned customers:", int((y == 1).sum()))
     print("Not churned customers:", int((y == 0).sum()))
 
     # --------------------------------------------------------
-    # 3.4 Split training and validation data
+    # 4.3 Split training and validation data
     # --------------------------------------------------------
 
     X_train, X_valid, y_train, y_valid = train_test_split(
@@ -264,12 +404,22 @@ def train_and_save_model(
     print("Training records:", len(X_train))
     print("Validation records:", len(X_valid))
 
+    print(
+        "Training churn distribution:\n",
+        pd.Series(y_train).value_counts()
+    )
+
+    print(
+        "\nValidation churn distribution:\n",
+        pd.Series(y_valid).value_counts()
+    )
+
     # --------------------------------------------------------
-    # 3.5 Define machine learning models
+    # 4.4 Define machine learning models
     # --------------------------------------------------------
 
-    # Use independent copies of the preprocessing
-    # transformer for each model.
+    # Use independent copies of the preprocessing transformer.
+    # Both models receive the same preprocessing logic.
 
     models = {
 
@@ -313,7 +463,7 @@ def train_and_save_model(
     }
 
     # --------------------------------------------------------
-    # 3.6 Train and evaluate both models
+    # 4.5 Train and evaluate both models
     # --------------------------------------------------------
 
     model_results = {}
@@ -325,12 +475,12 @@ def train_and_save_model(
 
         print(f"\nTraining {model_name}...")
 
-        # Train model using training dataset.
+        # Train using training data.
         model.fit(X_train, y_train)
 
         print(f"{model_name} training completed!")
 
-        # Evaluate using validation dataset.
+        # Evaluate using validation data.
         metrics = evaluate_model(
             model,
             X_valid,
@@ -345,7 +495,7 @@ def train_and_save_model(
         })
 
     # --------------------------------------------------------
-    # 3.7 Compare models
+    # 4.6 Compare models
     # --------------------------------------------------------
 
     results_df = pd.DataFrame(comparison_results)
@@ -357,10 +507,10 @@ def train_and_save_model(
     )
 
     # --------------------------------------------------------
-    # 3.8 Select the best model
+    # 4.7 Select the best model
     # --------------------------------------------------------
 
-    # Precision@20% is our primary business metric.
+    # Precision@20% is the primary business metric.
     # ROC-AUC and Recall@20% are tie-breakers.
 
     best_model_name = max(
@@ -379,8 +529,8 @@ def train_and_save_model(
     print("Selected model:", best_model_name)
 
     print(
-        "Precision@20%:",
-        round(best_metrics["precision_at_20pct"], 4)
+        "Accuracy:",
+        round(best_metrics["accuracy"], 4)
     )
 
     print(
@@ -388,8 +538,18 @@ def train_and_save_model(
         round(best_metrics["roc_auc"], 4)
     )
 
+    print(
+        "Precision@20%:",
+        round(best_metrics["precision_at_20pct"], 4)
+    )
+
+    print(
+        "Recall@20%:",
+        round(best_metrics["recall_at_20pct"], 4)
+    )
+
     # --------------------------------------------------------
-    # 3.9 Retrain selected model on complete dataset
+    # 4.8 Retrain selected model on complete dataset
     # --------------------------------------------------------
 
     print("\nRetraining selected model on all records...")
@@ -401,40 +561,31 @@ def train_and_save_model(
     print("Final model training completed!")
 
     # --------------------------------------------------------
-    # 3.10 Create model metadata
+    # 4.9 Create model metadata
     # --------------------------------------------------------
 
-    training_date = datetime.now(
-        timezone.utc
-    ).isoformat()
+    training_datetime = datetime.now(timezone.utc)
 
-    model_version = datetime.now(
-        timezone.utc
-    ).strftime("churn-%Y%m%d-%H%M%S")
+    training_date = training_datetime.isoformat()
+
+    model_version = training_datetime.strftime(
+        "churn-%Y%m%d-%H%M%S"
+    )
 
     artifact = {
-
         "model": final_model,
-
         "model_type": best_model_name,
-
         "model_version": model_version,
-
         "training_date": training_date,
-
-        "features_used": MODEL_FEATURES,
-
+        "features_used": list(MODEL_FEATURES),
         "validation_metrics": best_metrics,
-
         "comparison_metrics": model_results,
-
         "training_rows": int(len(X)),
-
         "validation_rows": int(len(X_valid))
     }
 
     # --------------------------------------------------------
-    # 3.11 Save trained model
+    # 4.10 Save trained model
     # --------------------------------------------------------
 
     artifact_path.parent.mkdir(
@@ -450,12 +601,12 @@ def train_and_save_model(
     print("\n========== MODEL SAVED ==========")
 
     print("Model location:", artifact_path)
-
+    print("Model type:", best_model_name)
     print("Model version:", model_version)
 
     print("\nTraining process completed successfully!")
 
-    # Return information for API integration.
+    # Return information for FastAPI integration.
     return {
         "status": "trained",
         "model_type": best_model_name,
@@ -466,7 +617,7 @@ def train_and_save_model(
 
 
 # ============================================================
-# 4. DATAFRAME TRAINING FUNCTION FOR FASTAPI
+# 5. DATAFRAME TRAINING FUNCTION FOR FASTAPI
 # ============================================================
 
 def train_model_from_dataframe(df: pd.DataFrame):
@@ -482,13 +633,13 @@ def train_model_from_dataframe(df: pd.DataFrame):
 
 
 # ============================================================
-# 5. RUN TRAINING SCRIPT DIRECTLY
+# 6. RUN TRAINING SCRIPT DIRECTLY
 # ============================================================
 
 if __name__ == "__main__":
 
     result = train_and_save_model()
 
-    print("\nFinal Training Result:")
+    print("\n========== FINAL TRAINING RESULT ==========")
 
     print(result)

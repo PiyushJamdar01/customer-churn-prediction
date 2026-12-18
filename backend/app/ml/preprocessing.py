@@ -205,6 +205,14 @@ def clean_features(data: pd.DataFrame) -> pd.DataFrame:
             X[column] < 0,
             column
         ] = np.nan
+        
+    # Handle suspicious support-call values.
+    # The supplied dataset has two values of 99,
+    # while all other observations are 8 or lower.
+    X.loc[
+        X["num_support_calls"] > 8,
+        "num_support_calls"
+    ] = np.nan
 
     # --------------------------------------------------------
     # 4.5 Normalize categorical features

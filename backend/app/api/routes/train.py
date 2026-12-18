@@ -1,6 +1,8 @@
+import logging
 from io import BytesIO
 
 import pandas as pd
+
 from fastapi import APIRouter, File, HTTPException, UploadFile
 from starlette.concurrency import run_in_threadpool
 
@@ -8,9 +10,13 @@ from app.ml.train import train_model_from_dataframe
 from app.services.prediction_service import reload_model_artifact
 
 
+# Configure logger.
+logger = logging.getLogger(__name__)
+
 router = APIRouter(tags=["Training"])
 
 
+# Required columns for model training.
 REQUIRED_COLUMNS = {
     "customer_id",
     "gender",
@@ -35,6 +41,7 @@ async def train_endpoint(file: UploadFile = File(...)):
     and activate the newly trained model.
     """
 
+    # Validate uploaded file extension.
     if not file.filename or not file.filename.lower().endswith(".csv"):
         raise HTTPException(
             status_code=400,
@@ -42,6 +49,7 @@ async def train_endpoint(file: UploadFile = File(...)):
         )
 
     try:
+        # Read uploaded file.
         contents = await file.read()
 
         if not contents:
@@ -50,8 +58,10 @@ async def train_endpoint(file: UploadFile = File(...)):
                 detail="The uploaded CSV file is empty."
             )
 
+        # Convert CSV content into a DataFrame.
         df = pd.read_csv(BytesIO(contents))
 
+        # Validate required columns.
         missing_columns = REQUIRED_COLUMNS - set(df.columns)
 
         if missing_columns:
@@ -63,6 +73,7 @@ async def train_endpoint(file: UploadFile = File(...)):
                 }
             )
 
+        # Validate dataset records.
         if df.empty:
             raise HTTPException(
                 status_code=422,
@@ -87,6 +98,7 @@ async def train_endpoint(file: UploadFile = File(...)):
         }
 
     except HTTPException:
+        # Preserve existing HTTP error responses.
         raise
 
     except pd.errors.EmptyDataError:
@@ -101,11 +113,22 @@ async def train_endpoint(file: UploadFile = File(...)):
             detail="Unable to parse the CSV file. Please check its format."
         )
 
+    except ValueError as error:
+        # Invalid training data should return HTTP 422.
+        raise HTTPException(
+            status_code=422,
+            detail=str(error)
+        ) from error
+
     except Exception as error:
+        # Log unexpected errors for debugging.
+        logger.exception("Model training failed.")
+
         raise HTTPException(
             status_code=500,
-            detail=f"Model training failed: {str(error)}"
-        )
+            detail="An unexpected error occurred during model training."
+        ) from error
 
     finally:
+        # Always close the uploaded file.
         await file.close()
