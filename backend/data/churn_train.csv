@@ -1,0 +1,405 @@
+customer_id,gender,senior_citizen,tenure_months,contract,internet_service,monthly_charges,total_charges,num_support_calls,late_payments,payment_method,retention_call_outcome,churned
+C1298,Male,1,10,Month-to-month,Fiber optic,91.87,894.07,0,0,Credit card,Lost,Yes
+C1106,Male,0,72,Month-to-month,None,30.5,2284.29,0,2,UPI,Not contacted,No
+C1210,Female,0,22,Month-to-month,Fiber optic,73.88,1690.13,1,1,UPI,Not contacted,No
+C1241,Male,0,20,Month-to-month,DSL,30.27,619.26,2,1,Credit card,Lost,yes
+C1329,Male,0,72,Month-to-month,DSL,71.51,5284.64,1,0,Credit card,Not contacted,No
+C1017,Female,0,32,One year,Fiber optic,83.02,2676.52,1,1,UPI,Not contacted,No
+C1349,Male,1,10,Month-to-month,DSL,,483.26,1,2,UPI,Lost,Yes
+C1099,Female,0,12,Month-to-month,Fiber optic,63.72,791.78,2,1,Credit card,Lost,Yes
+C1156,Female,0,21,One year,None,30.88,616.78,2,0,Credit card,Retained,No
+C1068,Female,1,28,One year,DSL,56.21,1599.95,2,2,UPI,Lost,Yes
+C1288,Female,0,9,Month-to-month,DSL,57.89,556.91,3,1,Credit card,Not contacted,No
+C1302,Male,0,40,One year,Fiber optic,79.58,3103.94,1,1,Bank transfer,Not contacted,No
+C1215,Female,0,47,Month-to-month,DSL,36.68,1756.04,1,1,Bank transfer,Not contacted,No
+C1308,Female,0,41,Month-to-month,None,20.09,856.92,1,2,Credit card,Not contacted,No
+C1273,Male,0,32,One year,Fiber optic,83.66,2665.5,2,0,UPI,Not contacted,No
+C1016,Male,1,39,One year,Fiber optic,89.14,3530.59,1,0,Bank transfer,Retained,No
+C1131,Female,0,35,Two year,None,18.0,625.26,1,3,Credit card,Not contacted,No
+C1084,Female,0,61,Month-to-month,Fiber optic,77.28,4534.13,2,0,Bank transfer,Not contacted,No
+C1124,Male,0,10,One year,None,18.35,174.28,0,0,Credit card,Not contacted,No
+C1324,Male,0,19,Month-to-month,Fiber optic,64.16,1163.29,3,3,Credit card,Lost,Yes
+C1074,Female,0,44,Month-to-month,Fiber optic,89.98,4139.38,1,1,Bank transfer,Lost,Yes
+C1191,Male,1,23,Month-to-month,Fiber optic,91.98,2100.33,1,0,Bank transfer,Not contacted,No
+C1067,Female,0,35,Month-to-month,Fiber optic,63.91,2402.64,1,2,Bank transfer,Not contacted,No
+C1356,Male,0,72,Month-to-month,Fiber optic,82.23,5938.38,1,1,Credit card,Not contacted,No
+C1222,Female,0,72,Month-to-month,DSL,68.47,5036.64,1,2,Bank transfer,Not contacted,No
+C1135,Female,0,31,Two year,DSL,58.51,1876.22,2,0,Credit card,Retained,No
+C1057,Male,0,72,One Year,Fiber optic,93.75,6721.71,2,1,UPI,Retained,No
+C1117,Male,0,72,Month-to-month,Fiber optic,70.48,5094.07,1,0,Credit card,Not contacted,No
+C1262,Male,1,13,Two year,Fiber optic,68.69,903.22,2,0,Credit card,Lost,Yes
+C1019,Female,0,56,Two year,None,30.76,1782.14,2,1,Credit card,Not contacted,No
+C1195,Male,0,36,One year,DSL,43.99,1598.53,3,0,UPI,Retained,No
+C1400,Female,0,9,One year,Fiber optic,88.21,777.61,4,1,Cash,Lost,Yes
+C1320,Female,1,72,Month-to-month,Fiber optic,79.21,5767.72,0,0,Credit card,Lost,Yes
+C1365,Female,0,46,Month-to-month,Fiber optic,83.44,3506.5,2,1,Bank transfer,Retained,No
+C1115,Male,1,999,One year,Fiber optic,82.66,3995.32,3,1,UPI,Not contacted,No
+C1315,Female,1,-3,Month-to-month,DSL,63.27,1299.43,1,0,UPI,Not contacted,No
+C1357,Female,0,45,One year,Fiber optic,91.09,4167.38,2,0,UPI,Lost,Yes
+C1388,Male,0,20,One year,Fiber optic,76.73,1531.0,3,1,UPI,Not contacted,No
+C1025,Male,0,11,Month-to-month,Fiber optic,59.54,657.64,3,2,Bank transfer,Retained,No
+C1128,Female,0,26,Month-to-month,None,18.0,468.21,3,1,UPI,Retained,No
+C1041,Female,0,26,Month-to-month,None,18.0,460.35,1,0,Bank transfer,Not contacted,No
+C1231,Male,0,8,One year,None,29.17,242.99,3,1,UPI,Not contacted,No
+C1028,Female,0,72,One year,Fiber optic,,6216.56,0,0,Bank transfer,Not contacted,No
+C1062,Male,0,8,Two year,None,26.89, ,1,1,UPI,Not contacted,No
+C1158,Female,0,12,One year,None,24.44,283.53,0,0,Cash,Not contacted,No
+C1138,Female,1,21,Month-to-month,None,25.38,531.95,1,1,UPI,Not contacted,No
+C1248,Male,0,19,Month-to-month,Fiber optic,72.55,1377.46,3,2,UPI,Lost,Yes
+C1369,Male,0,19,Two year,Fiber optic,85.01,1633.25,0,0,UPI,Retained,No
+C1386,Male,0,32,Month-to-month,Fiber optic,88.15,2687.17,3,1,Credit card,Lost,Yes
+C1327,Male,0,35,Month-to-month,DSL,50.17,1758.34,3,1,Credit card,Retained,No
+C1282,Male,0,16,Two year,Fiber optic,67.29,1016.93,0,0,UPI,Retained,No
+C1192,Male,0,62,Month-to-month,Fiber optic,87.12,5091.47,2,1,Credit card,Not contacted,No
+C1189,Female,0,10,One year,Fiber optic,73.76,696.05,3,0,Credit card,Lost,Yes
+C1082,Female,1,15,Two year,DSL,41.72,647.96,3,0,Bank transfer,Not contacted,No
+C1238,Male,0,24,Month-to-month,Fiber optic,74.45,1843.12,3,2,Bank transfer,Lost,Yes
+C1038,Male,0,32,Month-to-month,Fiber optic,67.35,2225.66,0,3,Credit card,Retained,No
+C1154,Female,0,17,Month-to-month,None,35.51,628.37,2,1,UPI,Not contacted,No
+C1396,Female,0,72,One year,Fiber optic,79.45,5625.74,3,1,Credit card,Not contacted,No
+C1293,Male,0,65,Two year,DSL,32.18,1919.32,2,2,UPI,Not contacted,No
+C1143,Female,1,20,Month-to-month,Fiber optic,88.26,1915.61,1,0,Bank transfer,Not contacted,No
+C1318,Female,0,40,Month-to-month,DSL,59.39,2561.97,3,2,Credit card,Lost,Yes
+C1032,Male,0,33,Month-to-month,Fiber optic,72.39,2386.03,2,1,Credit card,Lost,Yes
+C1108,Female,0,20,Month-to-month,Fiber optic,79.05,1600.31,2,1,UPI,Lost,Yes
+C1340,Male,1,54,One year,DSL,53.07,2851.3,3,3,Bank transfer,Not contacted,No
+C1103,Male,0,24,One year,DSL,,857.96,1,2,Credit card,Not contacted,No
+C1350,Male,1,52,Month-to-month,Fiber optic,88.42,4738.68,2,3,UPI,Not contacted,No
+C1228,Female,0,32,Month-to-month,Fiber optic,80.7,2639.72,0,2,Cash,Lost,Yes
+C1272,Male,0,20,Month-to-month,None,21.38,436.96,1,4,UPI,Not contacted,No
+C1162,Male,0,13,One year,None,18.0,232.63,2,0,Bank transfer,Not contacted,No
+C1129,Female,0,40,Month-to-month,DSL,50.06,1891.2,3,0,UPI,Not contacted,No
+C1212,Female,0,10,Month-to-month,Fiber optic,78.49,743.92,4,0,UPI,Lost,Yes
+C1089,Female,0,22,Month-to-month,DSL,48.84,1061.72,1,1,Credit card,Not contacted,No
+C1056,Female,0,22,One year,Fiber optic,73.08,1637.09,1,1,UPI,Not contacted,No
+C1137,Male,1,72,One year,Fiber optic,79.58,5632.53,2,3,Credit card,Not contacted,No
+C1389,Female,0,21,One year,Fiber optic,82.72,1809.22,2,1,UPI,Retained,No
+C1328,Male,0,43,Month-to-month,Fiber optic,88.72,3963.52,4,1,Cash,Lost,Yes
+C1283,Female,0,27,Month-to-month,Fiber optic,71.92,1909.82,0,2,Credit card,Lost,Yes
+C1219,Male,0,13,Two year,Fiber optic,,1159.57,2,1,UPI,Not contacted,No
+C1104,Female,0,13,Two year,DSL,51.97,679.84,1,0,UPI,Not contacted,No
+C1147,Male,0,72,One year,None,18.0,1253.24,3,0,Bank transfer,Retained,No
+C1113,Female,1,26,Month-to-month,DSL,59.05,1559.77,3,2,UPI,Lost,Yes
+C1264,Male,1,11,Month-to-month,DSL,55.41,596.33,1,3,Credit card,Not contacted,No
+C1348,Male,0,9,Month-to-month,None,39.23,363.88,2,1,Bank transfer,Not contacted,No
+C1307,Female,0,48,Month-to-month,Fiber optic,74.36,3687.5,4,0,Credit card,Not contacted,No
+C1267,Male,0,44,Two year,Fiber optic,81.79,3546.88,1,1,Bank transfer,Not contacted,No
+C1204,Male,0,7,Month-to-month,DSL,52.47,397.51,0,2,Credit card,Retained,No
+C1225,Female,0,27,Month-to-month,Fiber optic,74.96,2020.24,1,2,Credit card,Retained,No
+C1102,Male,0,17,Month-to-month,Fiber optic,69.62,1201.5,3,2,UPI,Lost,Yes
+C1083,Female,1,35,Two year,DSL,,1477.0,5,0,Bank transfer,Retained,No
+C1054,Male,0,64,one year,DSL,47.6,3285.48,2,0,Bank transfer,Not contacted,No
+C1085,Male,0,23,Month-to-month,DSL,50.31,1151.52,3,0,UPI,Lost,Yes
+C1353,Male,0,36,Month-to-month,DSL,42.99,1517.81,4,0,Bank transfer,Not contacted,No
+C1052,Male,0,26,One year,Fiber optic,73.69,1988.78,1,0,UPI,Not contacted,No
+C1011,Female,0,72,Month-to-month,Fiber optic,74.93,5256.45,0,1,Bank transfer,Not contacted,No
+C1221,Male,1,3,Two year,DSL,36.87,114.75,1,0,UPI,Retained,No
+C1075,Female,0,28,Month-to-month,Fiber optic,70.36,2004.18,1,2,Credit card,Lost,Yes
+C1270,Female,1,18,Month-to-month,DSL,58.35,1025.23,1,3,UPI,Lost,Yes
+C1186,Female,0,7,One year,Fiber optic,71.71,521.77,4,2,Credit card,Not contacted,No
+C1127,Female,0,27,Month-to-month,Fiber optic,105.3,2911.49,1,1,UPI,Lost,Yes
+C1252,Female,0,8,Two year,DSL,,417.01,2,1,UPI,Not contacted,No
+C1024,Female,0,31,Month-to-month,None,35.8,1089.55,2,0,Bank transfer,Lost,Yes
+C1229,Male,0,38,Month-to-month,Fiber optic,91.64,3471.93,0,0,UPI,Retained,No
+C1384,Male,0,27,One year,Fiber optic,78.23,2058.14,2,0,Bank transfer,Not contacted,Y
+C1352,Male,0,29,month to month,Fiber optic,86.86,2581.03,2,1,UPI,Not contacted,No
+C1245,Male,0,7,One year,DSL,40.64,287.55,2,1,UPI,Not contacted,No
+C1397,Male,0,56,Month-to-month,DSL,46.16,2462.03,3,1,Bank transfer,Lost,Yes
+C1160,Female,0,10,One year,DSL,50.73,507.97,4,1,Bank transfer,Not contacted,No
+C1060,Female,0,72,Month-to-month,None,28.36,2063.38,2,0,Bank transfer,Not contacted,No
+C1051,Female,0,10,Month-to-month,Fiber optic,64.64,672.7,4,0,UPI,Lost,Yes
+C1039,Male,1,66,Two year,DSL,44.12,2876.21,2,1,Credit card,Retained,No
+C1287,Female,0,52,Month-to-month,DSL,71.51,3899.43,4,1,Credit card,Not contacted,No
+C1366,Female,0,31,Month-to-month,None,23.46,776.93,5,0,Credit card,Not contacted,No
+C1205,Female,0,16,Month-to-month,DSL,45.4,732.52,2,2,Credit card,Not contacted,No
+C1081,Female,0,20,Month-to-month,DSL,46.75,968.54,2,0,Bank transfer,Retained,No
+C1125,Female,0,39,Month-to-month,DSL,48.53,1898.49,3,0,UPI,Lost,Yes
+C1261,Female,0,21,One year,DSL,51.07,1068.77,1,0,Credit card,Not contacted,No
+C1006,Male,0,12,Two year,Fiber optic,83.42,1014.42,3,4,Bank transfer,Lost,Yes
+C1076,Male,0,8,One year,None,18.0,142.7,2,0,Bank transfer,Retained,No
+C1015,Male,0,15,Month-to-month,DSL,49.99,758.69,1,0,Credit card,Lost,Yes
+C1048,Female,0,36,Month-to-month,Fiber optic,103.64,3784.85,2,1,Bank transfer,Lost,Yes
+C1047,Male,0,40,Month-to-month,None,18.0,746.91,2,1,UPI,Retained,No
+C1071,Male,0,13,One year,None,18.0,238.98,2,1,Credit card,Not contacted,No
+C1358,Male,1,19,Month-to-month,DSL,58.33,1061.76,1,3,Bank transfer,Not contacted,No
+C1368,Male,0,36,Month-to-month,Fiber optic,74.88,2698.57,2,0,Cash,Lost,Yes
+C1080,Male,0,43,Month-to-month,DSL,45.42,1872.85,1,0,UPI,Not contacted,No
+C1242,Male,1,42,Month-to-month,Fiber optic,77.73,3352.68,1,0,Bank transfer,Not contacted,No
+C1031,Male,0,52,Month-to-month,Fiber optic,87.2,4369.78,1,1,Bank transfer,Lost,Yes
+C1297,Male,0,11,Month-to-month,DSL,31.4,344.57,3,4,UPI,Lost,Yes
+C1395,Male,0,36,Two year,DSL,40.82,1440.54,2,2,Credit card,Not contacted,No
+C1167,Female,0,33,Month-to-month,Fiber optic,85.37,2881.23,2,0,Bank transfer,Not contacted,No
+C1116,Female,1,44,Month-to-month,Fiber optic,68.96,3110.58,1,1,Cash,Not contacted,No
+C1026,Female,0,50,One year,None,18.0,867.98,2,0,Credit card,Not contacted,No
+C1066,Female,0,48,Month-to-month,DSL,,1984.45,0,1,UPI,Not contacted,No
+C1187,Male,0,30,One year,DSL,52.61,1616.06,2,1,UPI,Retained,No
+C1326,Male,0,12,Two year,DSL,36.5,430.63,2,1,Bank transfer,Not contacted,No
+C1145,Male,0,15,One year,Fiber optic,83.14,1250.71,2,0,Cash,Not contacted,No
+C1251,Male,1,26,Month-to-month,Fiber optic,,2020.33,2,0,UPI,Retained,No
+C1391,Female,0,19,Month-to-month,Fiber optic,76.88,1386.69,0,1,Bank transfer,Retained,No
+C1069,Female,0,28,Two year,DSL,46.21,1375.49,8,0,Cash,Not contacted,No
+C1237,Female,1,14,Month-to-month,None,20.12,290.55,2,2,UPI,Lost,Yes
+C1078,Male,0,65,Two year,Fiber optic,72.67,4629.42,1,0,UPI,Not contacted,No
+C1246,Male,0,13,Month-to-month,DSL,47.64,602.71,2,0,Bank transfer,Lost,Yes
+C1211,Female,1,7,Month-to-month,Fiber optic,87.19,571.58,99,0,UPI,Lost,Yes
+C1059,Female,0,47,Month-to-month,DSL,36.2,1695.77,4,1,UPI,Retained,No
+C1126,Male,0,8,One year,None,31.07,247.37,0,0,Bank transfer,Not contacted,No
+C1043,Male,0,38,Two Year,None,26.55,993.76,2,3,UPI,Not contacted,No
+C1005,Male,0,10,Month-to-month,Fiber optic,74.42,733.17,2,0,Bank transfer,Not contacted,No
+C1122,Female,0,70,Month-to-month,None,0.0,1629.05,2,1,Bank transfer,Not contacted,No
+C1280,Female,0,5,Month-to-month,None,25.2,132.59,2,1,Credit card,Lost,Yes
+C1155,Male,0,22,One year,DSL,37.29,833.18,1,1,Cash,Retained,No
+C1202,Male,0,22,Month-to-month,DSL,38.67,889.09,1,0,UPI,Retained,No
+C1260,Male,0,53,One year,Fiber optic,86.44,4444.69,3,2,Cash,Retained,No
+C1110,Male,1,35,Month-to-month,DSL,57.92,2073.05,5,0,UPI,Lost,Yes
+C1119,Female,0,65,One year,Fiber optic,69.28,4491.85,3,2,Bank transfer,Not contacted,No
+C1239,Female,0,3,Month-to-month,Fiber optic,83.44,240.98,4,0,Bank transfer,Lost,Yes
+C1181,Female,0,18,Month-to-month,Fiber optic,,1483.1,2,0,Credit card,Not contacted,No
+C1007,Female,0,21,Month-to-month,Fiber optic,83.65,1785.87,3,0,Cash,Not contacted,No
+C1256,Male,0,28,Month-to-month,None,19.98,614.35,2,0,Credit card,Not contacted,No
+C1190,Female,1,20,Month-to-month,DSL,34.41,691.84,0,1,Credit card,Lost,Yes
+C1374,Male,0,11,One year,Fiber optic,,686.35,0,1,UPI,Not contacted,No
+C1232,Male,0,63,Month-to-month,DSL,58.69,3839.69,4,0,Bank transfer,Retained,No
+C1194,Male,1,16,Two year,DSL,41.16,672.49,5,1,Credit card,Not contacted,No
+C1198,Female,0,9,Two year,DSL,39.48,358.18,2,3,Cash,Not contacted,No
+C1226,Male,0,44,One year,DSL,35.16,1496.01,3,1,UPI,Not contacted,No
+C1362,Male,0,55,Month-to-month,Fiber optic,87.71,5124.54,0,0,Credit card,Not contacted,No
+C1004,Male,0,58,Month-to-month,DSL,45.4,2663.02,1,2,Bank transfer,Not contacted,No
+C1196,Female,0,48,One year,DSL,,2823.72,0,0,Credit card,Not contacted,No
+C1123,Male,1,19,Month-to-month,Fiber optic,76.6,1492.32,0,1,Credit card,Lost,Yes
+C1079,Female,0,47,Month-to-month,DSL,44.06,2033.62,1,0,Bank transfer,Not contacted,No
+C1321,Female,0,31,Month-to-month,DSL,24.21,771.92,1,0,Bank transfer,Not contacted,No
+C1065,Male,0,61,One year,DSL,48.66,3043.05,1,3,UPI,Retained,No
+C1019,Female,0,56,Two year,None,30.76,1782.14,2,1,Credit card,Not contacted,No
+C1152,Female,0,19,Month-to-month,DSL,45.6,888.26,0,1,UPI,Lost,Yes
+C1393,Female,0,36,One year,DSL,40.16,1451.81,0,1,UPI,Not contacted,No
+C1044,Female,0,32,Month-to-month,Fiber optic,77.44,2461.65,1,0,Credit card,Not contacted,No
+C1285,Female,1,40,Month-to-month,None,,1084.19,1,0,Bank transfer,Retained,No
+C1164,Male,0,46,Month-to-month,Fiber optic,89.11,4117.53,1,1,UPI,Retained,No
+C1269,Male,0,21,One year,DSL,49.75,988.12,2,1,Credit card,Not contacted,No
+C1141,Male,0,33,Month-to-month,DSL,50.52,1621.88,3,4,Bank transfer,Retained,No
+C1382,Male,0,22,Month-to-month,Fiber optic,71.07,1635.43,2,1,Bank transfer,Not contacted,No
+C1398,Male,0,5,Month-to-month,DSL,42.75,204.12,3,1,Bank transfer,Lost,Yes
+C1299,Male,0,17,Month-to-month,Fiber optic,76.56,1373.78,2,1,Credit card,Lost,Yes
+C1311,Female,0,36,Month-to-month,DSL,60.34,2148.87,0,0,UPI,Not contacted,No
+C1300,Male,0,21,Month-to-month,Fiber optic,86.36,1925.72,0,1,Bank transfer,Not contacted,No
+C1169,Female,0,52,Month-to-month,None,18.0,925.68,2,1,UPI,Not contacted,No
+C1334,Female,1,11,Month-to-month,None,31.84,351.0,6,2,UPI,Lost,Yes
+C1046,Female,0,32,One year,DSL,48.71,1552.21,3,0,Cash,Not contacted,No
+C1370,Female,0,20,Month-to-month,Fiber optic,76.55,1477.75,2,0,Bank transfer,Retained,No
+C1144,Female,0,33,One year,Fiber optic,65.59,2217.83,3,0,Credit card,Not contacted,No
+C1240,Male,0,33,Month-to-month,Fiber optic,77.3,2607.35,4,1,Bank transfer,Lost,Yes
+C1244,Male,0,20,One year,Fiber optic,60.95,1152.01,0,2,Bank transfer,Not contacted,No
+C1325,Female,1,41,Month-to-month,Fiber optic,59.63,2435.85,0,1,Credit card,Not contacted,No
+C1022,Male,0,37,Month-to-month,Fiber optic,85.66,3143.11,1,3,UPI,Lost,Yes
+C1266,Male,0,14,Two year,Fiber optic,71.85,1042.88,1,2,Cash,Not contacted,No
+C1109,Female,0,39,Two year,None,24.28,934.59,1,1,Credit card,Retained,No
+C1178,Male,0,31,One year,None,22.47,727.6,1,2,Credit card,Retained,No
+C1058,Female,0,72,Month-to-month,None,22.9,1647.77,1,0,UPI,Retained,No
+C1306,Female,0,19,One year,Fiber optic,77.31,1501.83,0,1,Credit card,Not contacted,No
+C1289,Female,0,20,Month-to-month,Fiber optic,0.0,1514.12,1,0,UPI,Lost,Yes
+C1322,Male,0,72,Month-to-month,Fiber optic,72.68,5392.91,2,1,UPI,Retained,No
+C1375,Male,1,19,Month-to-month,Fiber optic,97.77,1792.36,4,0,UPI,Not contacted,No
+C1171,Male,1,43,Month-to-month,DSL,57.84,2511.86,2,2,UPI,Retained,No
+C1030,Male,0,28,Month-to-month,Fiber optic,80.82,2163.37,2,0,Bank transfer,Not contacted,No
+C1163,Female,0,29,Month-to-month,None,18.0,497.09,0,1,UPI,Not contacted,No
+C1150,Female,0,8,Month-to-month,DSL,54.72,444.93,0,0,UPI,Lost,Yes
+C1379,Male,0,30,Month-to-month,DSL,48.86,1458.09,1,0,UPI,Not contacted,No
+C1200,Male,0,35,Two year,Fiber optic,78.42,2772.65,1,0,Credit card,Retained,No
+C1303,Female,0,33,Month-to-month,Fiber optic,88.2,2926.72,3,0,Credit card,Lost,Yes
+C1095,Female,0,38,One year,DSL,52.95,1943.04,0,2,UPI,Retained,No
+C1291,Female,0,22,One year,DSL,59.9,1281.23,2,2,Credit card,Lost,Yes
+C1141,Male,0,33,Month-to-month,DSL,50.52,1621.88,3,4,Bank transfer,Retained,No
+C1086,Male,0,38,Month-to-month,DSL,46.12,1863.08,0,0,Credit card,Not contacted,No
+C1133,Male,0,22,Month-to-month,Fiber optic,69.45,1525.36,5,0,Credit card,Lost,Yes
+C1188,Male,0,31,Month-to-month,Fiber optic,78.58,2562.54,2,1,Bank transfer,Retained,No
+C1090,Female,1,7,Month-to-month,DSL,41.49,298.13,1,2,Bank transfer,Lost,Yes
+C1255,Female,0,56,One year,Fiber optic,87.27,4598.14,1,1,UPI,Retained,No
+C1035,Male,0,6,Month-to-month,Fiber optic,76.4,471.09,3,0,UPI,Lost,Yes
+C1218,Male,0,40,Month-to-month,None,24.26,944.34,4,1,Credit card,Not contacted,No
+C1073,Male,0,47,Month-to-month,Fiber optic,65.93,3113.53,0,0,UPI,Retained,No
+C1367,Female,0,10,Month-to-month,DSL,56.41,568.14,2,0,Cash,Lost,Yes
+C1230,Female,0,38,Two year,Fiber optic,87.27,3384.02,2,1,UPI,Not contacted,No
+C1333,Female,0,999,Month-to-month,DSL,49.64,3200.09,2,1,UPI,Not contacted,No
+C1304,Male,0,30,Month-to-month,Fiber optic,78.78,2418.29,3,0,Cash,Not contacted,No
+C1140,Male,0,44,One year,DSL,52.07,2362.61,4,1,Credit card,Retained,No
+C1394,Female,1,39,One year,DSL,63.38,2472.07,2,0,Bank transfer,Not contacted,No
+C1380,Male,0,70,Month-to-month,Fiber optic,80.96,5580.82,1,1,UPI,Not contacted,No
+C1112,Male,0,72,Month-to-month,Fiber optic,76.39,5421.73,6,1,Credit card,Lost,Yes
+C1335,Female,0,46,Month-to-month,Fiber optic,63.76,2964.99,6,2,Credit card,Not contacted,No
+C1013,Male,1,4,One year,Fiber optic,92.81,357.91,5,0,UPI,Lost,Yes
+C1221,Male,1,3,Two year,DSL,36.87,114.75,1,0,UPI,Retained,No
+C1088,Female,0,15,Month-to-month,DSL,49.24,729.09,2,2,UPI,Lost,Yes
+C1199,Female,0,20,Month-to-month,Fiber optic,77.56,1542.29,1,1,Credit card,Lost,Yes
+C1214,Male,0,36,Two year,DSL,22.11,815.5,1,0,Bank transfer,Not contacted,No
+C1359,Female,0,14,Month-to-month,Fiber optic,73.35,1085.18,2,1,Credit card,Not contacted,No
+C1235,Male,1,33,Two year,Fiber optic,76.94,2527.34,3,1,Bank transfer,Retained,No
+C1343,Male,0,42,Two year,DSL,55.23,2341.51,2,3,Credit card,Retained,No
+C1165,Male,0,9,One year,None,23.21,201.74,4,1,UPI,Not contacted,No
+C1176,Male,0,35,One year,Fiber optic,96.25,3215.71,2,5,Credit card,Lost,Yes
+C1279,Male,0,25,Month-to-month,DSL,47.1,1140.14,3,1,Credit card,Not contacted,No
+C1385,Female,0,26,Two year,DSL,51.31,1437.22,4,0,Cash,Not contacted,No
+C1097,Male,0,38,One year,DSL,59.02,2214.76,2,1,Credit card,Retained,No
+C1206,Female,0,11,Two year,DSL,33.02,367.05,3,1,Bank transfer,Not contacted,No
+C1249,Female,0,12,Two year,Fiber optic,78.01,962.71,2,0,UPI,Not contacted,No
+C1042,Male,0,52,Month-to-month,DSL,33.2,1721.47,0,1,Bank transfer,Retained,No
+C1064,Female,0,34,Month-to-month,DSL,49.8,1781.8,3,1,Bank transfer,Retained,No
+C1223,Male,0,17,Month-to-month,Fiber optic,80.11,1374.87,0,0,Bank transfer,Retained,No
+C1197,Female,0,72,Month-to-month,Fiber optic,83.84,6005.55,3,2,Bank transfer,Not contacted,No
+C1096,Male,0,31,One year,None,18.0,568.2,1,2,Bank transfer,Retained,No
+C1014,Male,0,9,Month-to-month,None,18.3,168.49,2,1,Cash,Retained,No
+C1271,Male,0,44,Month-to-month,None,33.4,1408.96,0,2,Credit card,Not contacted,No
+C1180,Female,0,22,One year,None,18.0,394.16,1,2,UPI,Not contacted,No
+C1018,Female,0,42,Month-to-month,None,31.56,1391.48,0,0,UPI,Retained,No
+C1234,Female,0,65,One year,Fiber optic,73.39,4902.35,0,1,Cash,Lost,Yes
+C1247,Female,0,24,Month-to-month,None,18.0,438.03,0,1,Bank transfer,Retained,No
+C1012,Male,0,24,Month-to-month,None,25.47,593.25,1,1,Cash,Retained,No
+C1339,Female,0,45,Month-to-month,Fiber optic,76.78,3488.93,1,1,Cash,Not contacted,No
+C1208,Male,0,72,One year,DSL,47.15,3393.6,2,0,Credit card,Not contacted,No
+C1091,Male,0,13,Month-to-month,None,30.63,383.86,3,0,UPI,Not contacted,No
+C1263,Male,0,24,Month-to-month,Fiber optic,82.32,2025.72,2,1,Bank transfer,Retained,No
+C1040,Male,0,32,Month-to-month,DSL,,1808.37,0,1,Bank transfer,Not contacted,No
+C1087,Male,0,63,One year,None,37.08,2247.82,0,0,Bank transfer,Not contacted,No
+C1182,Male,0,15,One year,Fiber optic,78.95,1201.25,0,0,UPI,Retained,No
+C1274,Female,0,57,Month-to-month,None,19.11,1144.01,1,0,UPI,Lost,Yes
+C1146,Male,0,43,One year,DSL,45.25,2091.78,4,2,Credit card,Retained,No
+C1159,Female,0,16,Month-to-month,DSL,46.11,735.68,1,0,Bank transfer,Not contacted,No
+C1344,Female,0,30,One year,DSL,66.44,1958.12,3,0,UPI,Retained,No
+C1295,Female,0,33,Two year,DSL,48.37,1640.06,2,3,Cash,Not contacted,No
+C1387,Male,0,25,Month-to-month,DSL,42.32,1067.38,3,1,Credit card,Retained,No
+C1281,Male,0,16,Month-to-month,Fiber optic,81.96,1309.44,0,1,Bank transfer,Lost,N
+C1201,Female,1,20,Month-to-month,None,19.36,393.74,0,1,UPI,Lost,Yes
+C1072,Female,1,17,Month-to-month,Fiber optic,59.22,980.19,1,1,Cash,Retained,No
+C1310,Female,1,7,Month-to-month,Fiber optic,76.99,543.86,1,0,Cash,Retained,No
+C1341,Female,0,57,Month-to-month,DSL,57.96,3223.98,2,0,Bank transfer,Retained,No
+C1292,Female,0,72,Month-to-month,None,25.16,1836.89,2,0,UPI,Not contacted,No
+C1376,Female,0,11,Month-to-month,None,24.35,271.12,1,2,Bank transfer,Not contacted,No
+C1378,Male,0,18,Month-to-month,None,32.81,593.71,0,1,UPI,Retained,No
+C1314,Female,0,40,Two year,Fiber optic,77.93,3212.74,2,1,Bank transfer,Not contacted,No
+C1134,Male,1,24,Month-to-month,None,20.65,492.33,1,1,UPI,Lost,Yes
+C1061,Male,0,19,Month-to-month,None,18.1,332.78,0,1,Credit card,Retained,No
+C1305,Female,0,11,Month-to-month,None,31.52,351.98,0,3,UPI,Retained,No
+C1390,Male,0,37,Monthly,DSL,46.28,1706.49,1,0,Bank transfer,Not contacted,No
+C1101,Female,0,17,Month-to-month,DSL,63.42,1157.62,3,0,UPI,Retained,No
+C1020,Male,0,72,Month-to-month,DSL,49.75,3697.03,0,1,Bank transfer,Not contacted,No
+C1330,Female,0,-3,Month-to-month,Fiber optic,91.12,3089.75,1,0,UPI,Lost,Yes
+C1377,Female,0,37,Month-to-month,Fiber optic,63.84,2424.64,0,1,Cash,Not contacted,No
+C1265,Male,0,28,Two year,DSL,54.88,1561.52,0,2,Credit card,Not contacted,No
+C1277,Male,0,33,Month-to-month,DSL,42.8,1436.66,1,1,Credit card,Not contacted,No
+C1009,Female,0,8,Two year,None,34.63,300.09,3,2,Bank transfer,Not contacted,No
+C1284,Female,0,72,Month-to-month,DSL,,3553.22,2,1,UPI,Not contacted,No
+C1093,Female,0,24,One year,Fiber optic,62.82,1473.8,0,2,UPI,Not contacted,No
+C1253,Male,0,71,Two year,Fiber optic,66.12,4663.03,2,0,UPI,Not contacted,No
+C1033,Male,0,28,Month-to-month,DSL,54.33,1562.24,2,0,Credit card,Not contacted,No
+C1136,Female,0,19,Two year,DSL,29.17,553.35,0,2,Bank transfer,Not contacted,No
+C1023,Female,0,18,Month-to-month,DSL,47.16,816.63,3,2,Credit card,Not contacted,No
+C1063,Female,0,-3,Month-to-month,None,22.68,557.77,2,1,Credit card,Retained,No
+C1392,Male,0,66,Month-to-month,Fiber optic,81.42,5189.13,3,1,Cash,Lost,Yes
+C1216,Female,0,-3,Month-to-month,DSL,33.84,1163.64,1,0,UPI,Not contacted,No
+C1372,Female,0,25,Month-to-month,None,24.15,612.68,2,0,Cash,Not contacted,No
+C1345,Female,0,40,Two year,Fiber optic,69.31,2877.87,1,0,Credit card,Not contacted,No
+C1258,Unknown,0,35,Month-to-month,Fiber optic,83.37,2900.84,1,0,UPI,Not contacted,No
+C1053,Male,0,40,Month-to-month,Fiber optic,91.17,3637.01,2,0,Credit card,Lost,Yes
+C1383,Male,0,41,Month-to-month,Fiber optic,52.63,2149.5,2,2,Cash,Not contacted,No
+C1174,Male,0,46,One year,DSL,49.83,2241.47,3,1,Credit card,Retained,No
+C1036,Male,0,6,Month-to-month,None,20.8,126.16,0,2,Credit card,Not contacted,No
+C1179,Female,0,39,Month-to-month,None,27.0,1036.57,2,1,Bank transfer,Not contacted,No
+C1168,Male,0,21,Two year,DSL,40.56,893.49,4,0,UPI,Lost,Yes
+C1227,Female,1,8,Month-to-month,DSL,53.05, ,2,2,Credit card,Lost,Yes
+C1121,Female,1,10,Month-to-month,Fiber optic,72.4,737.47,0,2,Credit card,Lost,Yes
+C1276,Female,1,14,Month-to-month,DSL,46.92, ,2,3,UPI,Retained,No
+C1045,Male,0,72,Two year,None,0.0,1469.38,0,0,UPI,Not contacted,No
+C1301,Female,0,61,Month-to-month,None,19.36,1145.31,1,0,Cash,Not contacted,No
+C1077,Male,0,29,Month-to-month,Fiber optic,64.21,1866.81,2,3,Bank transfer,Not contacted,No
+C1209,Male,0,16,Month-to-month,DSL,55.01,873.11,3,0,UPI,Retained,No
+C1213,Male,1,34,Month-to-month,DSL,,1468.33,0,1,Bank transfer,Retained,No
+C1268,Male,0,24,One year,Fiber optic,90.02,2158.72,0,1,UPI,Retained,No
+C1312,Male,0,5,One year,None,18.0,90.16,3,3,Credit card,Not contacted,No
+C1217,Male,0,21,Month-to-month,Fiber optic,75.9,1610.99,2,0,Bank transfer,Not contacted,No
+C1355,Male,1,27,Month-to-Month,DSL,52.22,1331.43,2,2,Bank transfer,Retained,No
+C1010,Female,0,8,One year,Fiber optic,67.68,547.52,1,0,Bank transfer,Lost,Yes
+C1331,Female,0,13,Month-to-month,None,18.0,229.55,1,1,Credit card,Retained,No
+C1346,Female,0,72,Two year,Fiber optic,69.1,5011.21,3,2,UPI,Not contacted,yes
+C1286,Female,0,18,One year,DSL,48.57,903.74,0,2,Bank transfer,Retained,No
+C1296,Male,0,11,One year,DSL,67.12,719.82,1,1,Credit card,Lost,Yes
+C1105,Female,0,-3,One year,None,33.12,1006.75,2,0,Credit card,Not contacted,No
+C1313,Female,0,10,Month-to-month,Fiber optic,,678.06,3,0,Bank transfer,Not contacted,No
+C1354,Male,0,34,Month-to-month,DSL,54.72,1809.04,2,3,Credit card,Lost,Yes
+C1399,Female,0,6,Two year,Fiber optic,83.93,494.19,3,0,UPI,Retained,No
+C1092,Female,0,5,Two year,Fiber optic,68.17,344.37,1,1,UPI,Not contacted,No
+C1183,Male,0,27,Month-to-month,Fiber optic,83.68,2216.47,2,0,UPI,Not contacted,No
+C1316,Male,0,56,One year,Fiber optic,87.54,5131.09,0,0,Cash,Retained,No
+C1371,Male,0,10,Two year,DSL,,465.42,2,1,Cash,Not contacted,No
+C1173,Female,0,49,Month-to-month,DSL,38.56,1835.79,2,0,Bank transfer,Retained,No
+C1233,Male,0,26,month-to-month,DSL,44.82,1191.68,1,0,Bank transfer,Not contacted,No
+C1037,Male,0,27,One year,Fiber optic,87.43,2284.47,2,1,Bank transfer,Not contacted,No
+C1157,Female,0,50,Month-to-month,DSL,31.54, ,3,0,Credit card,Retained,No
+C1003,Male,0,14,One year,Fiber optic,78.64,1096.74,2,1,Bank transfer,Retained,No
+C1243,Male,0,14,Month-to-month,DSL,60.21,777.91,2,0,Bank transfer,Lost,Yes
+C1309,Female,0,36,One year,Fiber optic,73.54,2810.44,2,1,Credit card,Not contacted,No
+C1290,Female,0,39,Month-to-month,Fiber optic,84.41,3104.19,3,1,Cash,Lost,Yes
+C1049,Male,0,7,Month-to-month,Fiber optic,68.57,503.72,4,1,UPI,Lost,Yes
+C1142,Male,0,12,Month-to-month,Fiber optic,74.22,831.39,4,0,UPI,Retained,No
+C1224,Male,0,37,Month-to-month,Fiber optic,74.94,2811.96,3,1,Cash,Retained,No
+C1184,Male,0,28,Month-to-month,DSL,41.92,1158.95,3,0,Credit card,Lost,Yes
+C1332,Male,0,31,Month-to-month,Fiber optic,57.39,1797.53,2,1,Bank transfer,Lost,Yes
+C1381,Male,0,35,Two year,Fiber optic,85.49, ,2,0,Bank transfer,Not contacted,No
+C1161,Male,0,42,Month-to-month,Fiber optic,71.0,3188.99,0,0,UPI,Not contacted,No
+C1337,Female,0,56,One year,DSL,44.31,2453.05,2,0,Bank transfer,Not contacted,No
+C1220,Female,0,46,Month-to-month,DSL,47.17,2106.39,1,1,Bank transfer,Not contacted,No
+C1100,Female,1,36,One year,Fiber optic,75.3,2745.74,1,1,UPI,Retained,No
+C1236,Female,0,14,Month-to-month,None,18.0,263.04,2,1,Cash,Lost,Yes
+C1118,Male,0,8,Month-to-month,DSL,51.09,379.97,0,1,Bank transfer,Not contacted,No
+C1342,Female,0,13,Month-to-month,DSL,49.11,618.75,0,3,Bank transfer,Lost,Yes
+C1002,Female,0,4,Month-to-month,Fiber optic,94.01,346.42,2,0,Credit card,Not contacted,No
+C1114,Male,0,9,Two year,Fiber optic,74.26,697.4,2,1,UPI,Lost,Yes
+C1373,Female,0,12,Month-to-month,DSL,48.51,588.57,1,0,UPI,Retained,No
+C1175,Female,0,18,One year,DSL,56.02,1004.89,5,1,Bank transfer,Not contacted,No
+C1254,Male,0,23,Month-to-month,None,21.79,483.97,2,0,Credit card,Lost,Yes
+C1360,Male,0,17,One year,DSL,56.73,965.33,1,2,Credit card,Retained,No
+C1185,Male,0,11,Two year,DSL,50.92,588.26,0,2,Credit card,Not contacted,No
+C1166,Male,0,33,Month-to-month,None,18.0,627.74,2,0,Bank transfer,Retained,No
+C1275,Female,0,44,One year,None,31.35,1389.18,2,3,Bank transfer,Lost,Yes
+C1193,Male,1,72,Month-to-month,DSL,55.06,4010.86,1,1,UPI,Retained,No
+C1001,Male,0,33,Month-to-month,Fiber optic,71.66,2433.42,1,1,UPI,Not contacted,No
+C1055,Female,0,4,Two year,DSL,52.78,221.15,3,2,UPI,Not contacted,No
+C1029,Female,1,52,Two year,DSL,41.62,2155.28,2,1,Cash,Not contacted,No
+C1207,Female,0,22,Month-to-month,DSL,41.94,946.39,0,1,Cash,Not contacted,No
+C1050,Female,0,10,Two year,Fiber optic,73.51,737.82,2,1,Credit card,Not contacted,No
+C1351,Male,0,19,Month-to-month,DSL,45.83,853.04,2,1,UPI,Retained,no
+C1021,Male,0,23,MONTH TO MONTH,Fiber optic,83.09,1874.56,1,0,UPI,Retained,No
+C1294,Male,0,6,Two year,None,,134.32,0,1,UPI,Lost,Yes
+C1177,Male,0,24,Two year,Fiber optic,55.62,1252.26,1,0,Credit card,Not contacted,No
+C1336,Female,0,34,One year,Fiber optic,73.64,2395.48,1,0,Credit card,Not contacted,Y
+C1034,Female,0,54,Two year,Fiber optic,76.32,4116.23,3,1,Bank transfer,Retained,No
+C1172,Female,0,64,Month-to-month,Fiber optic,94.9,5825.53,2,0,Bank transfer,Not contacted,No
+C1008,Female,0,26,Month-to-month,None,18.0,483.57,0,0,UPI,Not contacted,No
+C1319,Female,0,65,One year,None,18.0,1146.47,2,0,UPI,Not contacted,No
+C1269,Male,0,21,One year,DSL,49.75,988.12,2,1,Credit card,Not contacted,No
+C1107,Male,0,29,Month-to-month,Fiber optic,74.4,2144.65,2,1,Credit card,Not contacted,No
+C1098,Female,0,8,Two year,Fiber optic,77.17,607.81,0,0,UPI,Not contacted,No
+C1111,Unknown,0,5,Month-to-month,None,40.69,200.89,2,1,UPI,Retained,No
+C1361,Male,0,58,One year,DSL,33.49,1876.94,3,0,Bank transfer,Not contacted,No
+C1070,Female,0,8,Month-to-month,DSL,50.0,405.44,0,0,UPI,Retained,No
+C1347,Male,0,31,Two year,Fiber optic,83.12,2561.44,3,0,Cash,Not contacted,No
+C1130,Male,0,31,Month-to-month,Fiber optic,75.78,2290.13,2,0,Bank transfer,Lost,Yes
+C1317,Unknown,0,6,Month-to-month,None,34.03,213.03,0,1,Credit card,Lost,Yes
+C1259,Male,0,54,Month-to-month,DSL,45.47,2310.98,4,0,UPI,Not contacted,No
+C1323,Female,1,13,Month-to-month,DSL,53.63,692.25,3,2,Bank transfer,Lost,Yes
+C1151,Male,0,23,Month-to-month,None,18.0,408.86,0,1,Bank transfer,Not contacted,No
+C1338,Female,0,40,Two year,Fiber optic,78.69,3081.45,2,2,Bank transfer,Not contacted,No
+C1027,Female,0,37,Month-to-month,DSL,60.41,2195.24,2,1,Bank transfer,Retained,No
+C1094,Female,1,999,Month-to-month,None,18.0,963.84,4,1,Credit card,Retained,No
+C1149,Male,0,31,One year,DSL,,1354.4,0,3,Credit card,Not contacted,No
+C1120,Male,0,52,Month-to-month,None,29.34,1519.87,99,3,UPI,Not contacted,No
+C1139,Male,1,35,One year,Fiber optic,68.74, ,3,0,Credit card,Not contacted,No
+C1170,Male,0,34,Month-to-month,Fiber optic,66.34,2186.33,1,1,UPI,Lost,Yes
+C1364,Male,0,30,Two year,Fiber optic,83.62,2625.99,3,1,UPI,Not contacted,No
+C1203,Female,1,5,One year,DSL,58.46,294.89,3,0,Bank transfer,Not contacted,No
+C1148,Female,0,31,Month-to-month,DSL,45.76,1386.77,0,2,Bank transfer,Lost,Yes
+C1278,Female,0,55,Two year,Fiber optic,77.52,4295.95,2,0,UPI,Not contacted,No
+C1257,Female,1,48,Month-to-month,DSL,51.49,2448.09,2,0,Cash,Not contacted,No
+C1132,Female,1,3,Month-to-month,Fiber optic,79.93,225.46,2,0,Cash,Lost,Yes
+C1250,Female,0,14,Two year,DSL,35.64,491.37,2,2,Cash,Retained,No
+C1153,Male,0,42,Month-to-month,DSL,,1799.85,1,1,Credit card,Not contacted,No
+C1363,Female,1,47,Month-to-month,DSL,73.57,3418.65,2,0,Credit card,Not contacted,No
