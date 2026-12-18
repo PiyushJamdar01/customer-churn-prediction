@@ -20,8 +20,7 @@ const initialForm = {
     total_charges: "",
     num_support_calls: "",
     late_payments: "",
-    payment_method: "",
-    retention_call_outcome: ""
+    payment_method: ""
 };
 
 function CustomerForm({ onSubmit, loading }) {
@@ -56,10 +55,7 @@ function CustomerForm({ onSubmit, loading }) {
             total_charges: numberOrNull(formData.total_charges),
             num_support_calls: numberOrNull(formData.num_support_calls),
             late_payments: numberOrNull(formData.late_payments),
-            payment_method: textOrNull(formData.payment_method),
-            retention_call_outcome: textOrNull(
-                formData.retention_call_outcome
-            )
+            payment_method: textOrNull(formData.payment_method)
         };
 
         onSubmit(customerData);
@@ -250,23 +246,6 @@ function CustomerForm({ onSubmit, loading }) {
                             <option value="Bank transfer">Bank transfer</option>
                             <option value="UPI">UPI</option>
                             <option value="Cash">Cash</option>
-                        </select>
-                    </div>
-
-                    <div className="form-group">
-                        <label htmlFor="retention_call_outcome">
-                            Retention Call Outcome
-                        </label>
-                        <select
-                            id="retention_call_outcome"
-                            name="retention_call_outcome"
-                            value={formData.retention_call_outcome}
-                            onChange={handleChange}
-                        >
-                            <option value="">Select outcome</option>
-                            <option value="Not contacted">Not contacted</option>
-                            <option value="Won">Won</option>
-                            <option value="Lost">Lost</option>
                         </select>
                     </div>
 
